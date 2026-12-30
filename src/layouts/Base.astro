@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import Flotante from '../components/Flotante.astro';
+import { negocio, sedes, listo, soloNumero } from '../lib/negocio.js';
+const { titulo, descripcion, datos = [], noindex = false, mensaje } = Astro.props;
+const conDominio = !Astro.site.hostname.endsWith('.example');
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const imagen = new URL('/compartir.png', Astro.site).href;
+const redes = negocio.redes.map((r) => r.enlace).filter(listo);
+// Solo salen los datos que ya existen: nada pendiente llega a Google.
+const locales = sedes.map((s) => ({
+  '@type': 'HardwareStore',
+  '@id': new URL(`/#sede-${s.id}`, Astro.site).href,
+  name: negocio.nombreCompleto,
+  alternateName: negocio.nombre,
+  description: `Tienda de equipos y productos para el campo en ${s.ciudad}, ${s.departamento}.`,
+  url: new URL(`/#sede-${s.id}`, Astro.site).href,
+  image: imagen,
+  ...((s.numero || listo(s.telefono)) && { telephone: '+' + (soloNumero(s.telefono) || s.numero) }),
+  ...(listo(s.horarioGoogle) && { openingHours: s.horarioGoogle }),
+  ...(listo(s.enlaceGoogleMaps) && { hasMap: s.enlaceGoogleMaps }),
+  address: {
+    '@type': 'PostalAddress',
+    ...(listo(s.direccion) && { streetAddress: s.direccion }),
+    addressLocality: s.ciudad,
+    addressRegion: s.departamento,
+    addressCountry: 'CO',
+  },
+  parentOrganization: { '@id': new URL('/#negocio', Astro.site).href },
+}));
+const empresa = {
+  '@type': 'Organization',
+  '@id': new URL('/#negocio', Astro.site).href,
+  name: negocio.nombreCompleto,
+  alternateName: negocio.nombre,
+  url: Astro.site.href,
+  ...(redes.length && { sameAs: redes }),
+};
+const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [empresa, ...locales, ...datos] }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {conDominio && !noindex && <link rel="canonical" href={url} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0F3D2E" />
+    <link rel="preload" href="/fuentes/sansita-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fuentes/asap-400.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content={negocio.nombreCompleto} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Agroveterinaria Mi Finquita, equipos y productos para el campo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={jsonld} />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    <Cabecera />
+    <main id="contenido"><slot /></main>
+    <Pie />
+    <Flotante mensaje={mensaje} />
+    <script>
+      import '../scripts/menu.js';
+      import '../scripts/flotante.js';
+    </script>
+  </body>
+</html>

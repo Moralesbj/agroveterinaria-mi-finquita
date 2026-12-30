@@ -1,0 +1,9 @@
+---
+import Icono from './Icono.astro';
+const { id } = Astro.props;
+---
+<form class="buscador" action="/#catalogo" method="get" role="search" data-buscador>
+  <label class="oculto" for={id}>Buscar productos</label>
+  <input id={id} name="q" type="search" placeholder="¿Qué busca?" autocomplete="off" enterkeyhint="search" />
+  <button type="submit" aria-label="Buscar"><Icono n="buscar" /></button>
+</form>

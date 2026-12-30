@@ -1,0 +1,36 @@
+---
+import Logo from './Logo.astro';
+import Icono from './Icono.astro';
+import Buscador from './Buscador.astro';
+import BotonWA from './BotonWA.astro';
+import { categorias, negocio } from '../lib/negocio.js';
+const enlaces = [
+  ['/#stihl', 'STIHL'],
+  ['/#guia', 'Guía'],
+  ...(negocio.servicios.length ? [['/#servicios', 'Taller']] : []),
+  ['/#nosotros', 'Quiénes somos'],
+  ['/#sedes', 'Sedes'],
+];
+---
+<header class="cabecera">
+  <div class="ancho cabecera-fila">
+    <a class="logo" href="/" aria-label="MI FINQUITA, inicio"><Logo /></a>
+    <nav class="menu-pc" aria-label="Principal">
+      <details class="desplegable" data-menu>
+        <summary>Categorías <Icono n="abajo" t={16} /></summary>
+        <ul>{categorias.map((c) => <li><a href={`/categoria/${c.id}/`}>{c.nombre}</a></li>)}</ul>
+      </details>
+      {enlaces.map(([h, t]) => <a href={h}>{t}</a>)}
+    </nav>
+    <div class="busca-pc"><Buscador id="q-pc" /></div>
+    <BotonWA clase="boton-cab">WhatsApp</BotonWA>
+    <details class="menu-cel" data-menu>
+      <summary><span class="ico-abrir"><Icono n="menu" /></span><span class="ico-cerrar"><Icono n="cerrar" /></span><span class="oculto">Menú</span></summary>
+      <nav aria-label="Menú">
+        <Buscador id="q-menu" />
+        <ul class="menu-cats">{categorias.map((c) => <li><a href={`/categoria/${c.id}/`}>{c.nombre}</a></li>)}</ul>
+        <ul class="menu-otros">{enlaces.map(([h, t]) => <li><a href={h}>{t}</a></li>)}<li><a href="/#preguntas">Preguntas frecuentes</a></li></ul>
+      </nav>
+    </details>
+  </div>
+</header>

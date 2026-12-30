@@ -1,0 +1,226 @@
+---
+import Base from '../layouts/Base.astro';
+import Sede from '../components/Sede.astro';
+import Foto from '../components/Foto.astro';
+import Tarjeta from '../components/Tarjeta.astro';
+import BotonWA from '../components/BotonWA.astro';
+import Buscador from '../components/Buscador.astro';
+import Icono from '../components/Icono.astro';
+import Pend from '../components/Pend.astro';
+import tareas from '../data/tareas.json';
+import preguntas from '../data/preguntas.json';
+import { negocio, sedes, principal, productos, productosMezclados, categorias, marcas, marcaDe, productoDe, listo, enPueblos, mensajeProducto, conModelo, whatsapp, mensajeGeneral } from '../lib/negocio.js';
+
+const stihl = productos.filter((p) => marcaDe(p) === 'STIHL');
+// Una máquina por categoría: las que llevan "vitrina": true en productos.json.
+const stihlMaquinas = stihl.filter((p) => p.vitrina);
+const stihlOtros = ['cadena-stihl-3-8-rapid-micro', 'cabezal-stihl-autocut-46-2', 'casco-stihl-function-basic-con-visor-y-orejeras', 'grasa-stihl-para-engranaje-de-guadana'].map((id) => stihl.find((p) => p.id === id)).filter(Boolean);
+const hayOtras = productos.some((p) => !marcaDe(p));
+
+const otras = marcas.filter((m) => m !== 'STIHL');
+
+const equipo = [
+  ['Cabeza', 'Casco', 'Casco, si hay ramas o piedras'],
+  ['Ojos y cara', 'Visor o gafas', 'Visor y gafas'],
+  ['Oídos', 'Orejeras o tapones', 'Orejeras o tapones'],
+  ['Manos', 'Guantes de buen agarre', 'Guantes'],
+  ['Piernas', 'Pantalón anticorte', 'Pantalón largo y canilleras'],
+  ['Pies', 'Botas anticorte con puntera', 'Botas con puntera'],
+];
+---
+<Base
+  titulo={`${negocio.nombreCompleto} | Motosierras, guadañas y equipos`}
+  descripcion={`${negocio.nombreCompleto}: motosierras y guadañas STIHL, motobombas, fumigadoras y repuestos ${enPueblos}. Pregunte por WhatsApp.`}
+>
+  <div class="busca-cel"><Buscador id="q-cel" /></div>
+
+  <section class="portada">
+    <div class="portada-fondo" data-fondo><Foto foto={negocio.fotoPortada} ilustracion="motosierra" alt="" anchos={[480, 800, 1200, 1600, 2048]} tamanos="(max-width: 700px) 165vw, 100vw" principal /></div>
+    <div class="alero" aria-hidden="true"></div>
+    <div class="ancho portada-texto">
+      <h1><span>{negocio.nombre}</span> Todo para trabajar su finca</h1>
+      <p>Motosierras, guadañas, motobombas y fumigadoras. Escríbanos por WhatsApp y le decimos qué hay y cuánto vale.</p>
+      <div class="botones">
+        <BotonWA>Pedir por WhatsApp</BotonWA>
+        <a class="boton boton-claro" href="#catalogo">Ver productos</a>
+      </div>
+      <a class="portada-lugar" href="#sedes"><Icono n="mapa" t={24} /><span>Estamos {enPueblos}</span></a>
+    </div>
+  </section>
+
+  <section class="seccion ancho" id="categorias">
+    <h2 data-aparece>¿Qué está buscando?</h2>
+    <ul class="fachadas" data-aparece>
+      {categorias.map((c) => (
+        <li class={`fachada f-${c.id}`}>
+          <a href={`/categoria/${c.id}/`}>
+            <span class="fachada-foto"><Foto foto={c.foto} ilustracion={c.ilustracion} tamanos="(min-width: 700px) 25vw, 45vw" /></span>
+            <span class="zocalo"><strong>{c.nombre}</strong><span>{c.frase}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="stihl" id="stihl">
+    <div class="ancho stihl-cuerpo">
+      <div class="stihl-intro" data-aparece>
+        <h2>STIHL, la marca que más nos piden</h2>
+        <p>{negocio.stihlDistribuidorAutorizado ? 'Somos distribuidor autorizado STIHL.' : 'Vendemos productos STIHL para talar, guadañar y fumigar.'} Cuéntenos qué trabajo tiene y le ayudamos a escoger el modelo.</p>
+        <a class="boton boton-claro" href="/?marca=STIHL#catalogo" data-marca-ir="STIHL">Ver todo lo de STIHL</a>
+      </div>
+      <ul class="pila" data-pila>
+        {stihlMaquinas.map((p, i) => (
+          <li class="pila-carta" style={`--i:${i}`}>
+            <div class="pila-foto"><Foto foto={p.foto} ilustracion={p.ilustracion} aviso tamanos="(min-width: 1080px) 420px, (min-width: 700px) 45vw, 92vw" /></div>
+            <div class="pila-texto">
+              <h3><a href={`/productos/${p.id}/`}>{conModelo(p)}</a></h3>
+              <p>{p.descripcion}</p>
+              <dl class="pila-datos">{Object.entries(p.datos ?? {}).slice(0, 2).map(([k, v]) => <div><dd>{v}</dd><dt>{k}</dt></div>)}</dl>
+              <BotonWA mensaje={mensajeProducto(p.nombre)} etiqueta={`Preguntar precio de ${p.nombre} en WhatsApp`}>Preguntar precio</BotonWA>
+            </div>
+          </li>
+        ))}
+        {stihlOtros.length > 0 && (
+          <li class="pila-carta pila-otros" style={`--i:${stihlMaquinas.length}`}>
+            <h3>Y lo que la máquina necesita</h3>
+            <ul>
+              {stihlOtros.map((p) => (
+                <li><a href={`/productos/${p.id}/`}><span class="mini"><Foto foto={p.foto} ilustracion={p.ilustracion} tamanos="200px" /></span>{p.nombre}</a></li>
+              ))}
+            </ul>
+          </li>
+        )}
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion ancho" id="catalogo">
+    <h2>Productos</h2>
+    <form class="filtros" data-filtros hidden role="search" aria-label="Filtrar productos">
+      <div class="campo campo-busca"><label for="f-q">Buscar</label><input id="f-q" name="q" type="search" placeholder="Ejemplo: cadena, motobomba, guantes" autocomplete="off" /></div>
+      <div class="campo"><label for="f-cat">Categoría</label>
+        <select id="f-cat" name="categoria"><option value="">Todas</option>{categorias.map((c) => <option value={c.id}>{c.nombre}</option>)}</select></div>
+      <div class="campo"><label for="f-marca">Marca</label>
+        <select id="f-marca" name="marca"><option value="">Todas</option>{marcas.map((m) => <option value={m}>{m}</option>)}{hayOtras && <option value="otras">Otras marcas</option>}</select></div>
+    </form>
+    <div class="conteo"><p data-conteo role="status">{productos.length} productos</p><button type="button" class="limpiar" data-limpiar hidden>Quitar filtros</button></div>
+    <ul class="tarjetas" data-lista>{productosMezclados.map((p) => <Tarjeta p={p} filtrable />)}</ul>
+    <button type="button" class="boton boton-claro ver-mas" data-ver-mas hidden>Ver los {productos.length} productos</button>
+    <div class="vacio" data-vacio hidden>
+      <h3>No lo encontramos en la página</h3>
+      <p>Pregúntenos de todas formas. Puede que lo tengamos en la tienda.</p>
+      <a class="boton" data-vacio-wa href={whatsapp(mensajeGeneral)} data-base={whatsapp('')}><Icono n="whatsapp" /><span>Preguntar por WhatsApp</span></a>
+    </div>
+  </section>
+
+  <section class="guia" id="guia">
+    <div class="ancho guia-cuerpo">
+      <div class="guia-intro" data-aparece>
+        <h2>¿Qué necesita hacer en su finca?</h2>
+        <p>Toque el trabajo que tiene pendiente y le mostramos con qué hacerlo.</p>
+        <BotonWA mensaje={`Hola, ${negocio.nombre}. Tengo este trabajo en la finca: `} clase="boton-claro">Contarnos su trabajo</BotonWA>
+      </div>
+      <div class="tareas" data-aparece>
+        {tareas.map((t, i) => (
+          <details name="tarea" id={t.id} open={i === 0}>
+            <summary><h3>{t.titulo}</h3><Icono n="abajo" /></summary>
+            <div class="tarea-cuerpo">
+              <p>{t.consejo}</p>
+              <ul>{t.productos.map(productoDe).map((p) => <li><a href={`/productos/${p.id}/`}><span class="mini"><Foto foto={p.foto} ilustracion={p.ilustracion} tamanos="110px" /></span>{p.nombre}</a></li>)}</ul>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion ancho otras" id="marcas">
+    <div data-aparece>
+      <h2>También tenemos otras marcas</h2>
+      <p>Toque una marca para ver sus productos. Si busca otra, pregúntenos.</p>
+    </div>
+    <ul class="marcas" data-aparece>{otras.map((m) => <li><a href={`/?marca=${encodeURIComponent(m)}#catalogo`} data-marca-ir={m}>{m}</a></li>)}</ul>
+  </section>
+
+  {negocio.servicios.length > 0 && (
+    <section class="servicios" id="servicios">
+      <div class="ancho">
+        <h2 data-aparece>Repuestos, taller y mantenimiento</h2>
+        <ul data-aparece>
+          {negocio.servicios.map((s) => (
+            <li><h3>{s.nombre}</h3><p>{s.descripcion}</p><a href={whatsapp(`Hola, ${negocio.nombre}. Necesito información sobre ${s.nombre.toLowerCase()}.`)} rel="noopener">Preguntar por WhatsApp</a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="seguridad" id="seguridad">
+    <div class="ancho">
+      <h2 data-aparece>Protéjase antes de prender la máquina</h2>
+      <div class="seguridad-cuerpo">
+        <div class="tabla" data-aparece>
+          <table>
+            <caption>Qué ponerse, de la cabeza a los pies</caption>
+            <thead><tr><td></td><th scope="col">Motosierra</th><th scope="col">Guadaña</th></tr></thead>
+            <tbody>{equipo.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody>
+          </table>
+          <a class="boton boton-claro" href="/categoria/proteccion/">Ver elementos de protección</a>
+        </div>
+        <div class="consejos" data-aparece>
+          <h3>Con la motosierra</h3>
+          <ul>
+            <li>Revise que el freno de cadena funcione antes de cortar.</li>
+            <li>Agárrela con las dos manos y no corte por encima de los hombros.</li>
+            <li>No corte con la punta de la espada: puede rebotar hacia usted.</li>
+            <li>Mire hacia dónde cae el árbol y tenga libre por dónde salir.</li>
+          </ul>
+          <h3>Con la guadaña</h3>
+          <ul>
+            <li>Quite antes piedras, alambres y vidrios del lote.</li>
+            <li>No deje acercar personas ni animales. El manual dice a qué distancia.</li>
+            <li>No le quite la guarda y apague el motor para destrabar el cabezal.</li>
+          </ul>
+          <h3>Con las dos</h3>
+          <ul>
+            <li>Eche gasolina con el motor apagado y frío, lejos de candela.</li>
+            <li>No trabaje solo, cansado ni después de tomar.</li>
+          </ul>
+          <p>Estos consejos no reemplazan el manual de su máquina. Léalo antes de usarla.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion ancho nosotros" id="nosotros">
+    <div class="nosotros-foto" data-aparece><Foto foto={negocio.fotoNosotros} ilustracion="guadana" alt="Una vaca y su ternero en un potrero" anchos={[400, 700, 1000, 1400]} tamanos="(min-width: 1000px) 50vw, 92vw" /></div>
+    <div data-aparece>
+      <h2>Quiénes somos</h2>
+      <p>Somos {negocio.nombreCompleto}, una tienda de equipos y productos para el campo. Nuestra oficina principal queda en {principal.ciudad}, {principal.departamento}.</p>
+      {listo(negocio.historia) && <p>{negocio.historia}</p>}
+      <p>Cuéntenos qué trabajo tiene en la finca. Le ayudamos a escoger la máquina, el repuesto o la herramienta que le sirve.</p>
+      <a class="boton boton-claro" href="#sedes">Ver nuestras sedes</a>
+    </div>
+  </section>
+
+  <section class="seccion ancho preguntas" id="preguntas">
+    <h2 data-aparece>Preguntas frecuentes</h2>
+    <div data-aparece>
+      {preguntas.map((q) => (
+        <details><summary><h3>{q.pregunta}</h3><Icono n="abajo" /></summary><p>{listo(q.respuesta) ? q.respuesta : <Pend valor={q.respuesta} />}</p></details>
+      ))}
+    </div>
+  </section>
+
+  <section class="sedes" id="sedes">
+    <div class="ancho">
+      <h2 data-aparece>Nuestras sedes</h2>
+      <p class="sedes-intro" data-aparece>Escríbale a la que le quede más cerca, o pase por la tienda.</p>
+      <ul class="sedes-lista" data-aparece>{sedes.map((s) => <Sede s={s} />)}</ul>
+    </div>
+  </section>
+  <script>
+    import '../scripts/inicio.js';
+  </script>
+</Base>

@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import Tarjeta from '../../components/Tarjeta.astro';
+import BotonWA from '../../components/BotonWA.astro';
+import { categorias, productos, negocio, enPueblos } from '../../lib/negocio.js';
+export function getStaticPaths() {
+  return categorias.map((c) => ({ params: { id: c.id }, props: { c } }));
+}
+const { c } = Astro.props;
+const lista = productos.filter((p) => p.categoria === c.id);
+const datos = [{ '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], [c.nombre, `/categoria/${c.id}/`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(item, Astro.site).href })) }];
+const titulo = c.id === 'proteccion' ? 'Elementos de protección' : c.nombre;
+---
+<Base titulo={`${titulo} ${enPueblos} | MI FINQUITA`} descripcion={`${titulo} ${enPueblos}. ${c.descripcion}`}
+  mensaje={`Hola, ${negocio.nombre}. Estoy buscando ${c.nombre.toLowerCase()}. ¿Qué tienen disponible?`} datos={datos}>
+  <div class="ancho ficha-pagina">
+    <nav class="migas" aria-label="Está en"><ol><li><a href="/">Inicio</a></li><li aria-current="page">{c.nombre}</li></ol></nav>
+    <div class="cat-cabeza"><h1>{titulo}</h1><p>{c.descripcion} Nos encuentra {enPueblos}.</p></div>
+    <ul class="tarjetas">{lista.map((p) => <Tarjeta p={{ ...p, destacado: false }} nivel="h2" />)}</ul>
+    <aside class="cat-ayuda"><p>¿No ve el que busca? Pregúntenos por {c.nombre.toLowerCase()}.</p><BotonWA mensaje={`Hola, ${negocio.nombre}. Estoy buscando ${c.nombre.toLowerCase()}. ¿Qué tienen disponible?`}>Preguntar por WhatsApp</BotonWA></aside>
+    <nav class="cat-otras" aria-label="Otras categorías"><h2>Otras categorías</h2><ul>{categorias.filter((x) => x.id !== c.id).map((x) => <li><a href={`/categoria/${x.id}/`}>{x.nombre}</a></li>)}</ul></nav>
+  </div>
+</Base>

@@ -1,0 +1,11 @@
+---
+import { negocio, listo } from '../lib/negocio.js';
+---
+{listo(negocio.logo) ? (
+  <img src={`/${negocio.logo}`} alt={negocio.nombre} height="44" class="logo-img" />
+) : (
+  <Fragment>
+    <svg width="40" height="40" viewBox="4 6 40 36" aria-hidden="true"><path d="M5 23 24 8l19 15-3 4-16-12L8 27z" fill="#F6B81A"/><path d="M12 26 24 17l12 9v14H12z" fill="#fff"/><path d="M12 33h24v7H12z" fill="#1F7A3F"/><path d="M20 27h8v13h-8z" fill="#B5482A"/></svg>
+    <span>{negocio.nombre}</span>
+  </Fragment>
+)}

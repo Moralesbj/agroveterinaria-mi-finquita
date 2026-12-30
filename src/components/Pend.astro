@@ -1,0 +1,5 @@
+---
+import { listo, PENDIENTE } from '../lib/negocio.js';
+const { valor } = Astro.props;
+---
+{listo(valor) ? valor : <mark class="pend">{valor && String(valor).includes('PENDIENTE') ? valor : PENDIENTE}</mark>}

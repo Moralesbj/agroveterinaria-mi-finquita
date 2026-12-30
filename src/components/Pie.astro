@@ -1,0 +1,27 @@
+---
+import Pend from './Pend.astro';
+import { categorias, negocio, sedes, listo } from '../lib/negocio.js';
+---
+<footer class="pie">
+  <div class="chambrana" aria-hidden="true"></div>
+  <div class="ancho pie-cuerpo">
+    <div>
+      <p class="pie-nombre">{negocio.nombreCompleto}</p>
+      <p>Equipos y productos para el campo.</p>
+      <h2>Redes sociales</h2>
+      <ul>{negocio.redes.map((r) => <li>{listo(r.enlace) ? <a href={r.enlace} rel="noopener">{r.nombre}</a> : <span>{r.nombre} <Pend valor={r.enlace} /></span>}</li>)}</ul>
+    </div>
+    <nav aria-label="Categorías">
+      <h2>Productos</h2>
+      <ul class="pie-cats">{categorias.map((c) => <li><a href={`/categoria/${c.id}/`}>{c.nombre}</a></li>)}</ul>
+    </nav>
+    <div>
+      <h2>Sedes</h2>
+      <ul class="pie-sedes">{sedes.map((s) => <li><a href={`/#sede-${s.id}`}>{s.ciudad}, {s.departamento}</a><p><Pend valor={s.direccion} /></p></li>)}</ul>
+    </div>
+  </div>
+  <div class="ancho pie-legal">
+    <p>STIHL y las demás marcas pertenecen a sus dueños. Este sitio es de {negocio.nombreCompleto}.</p>
+    <p>Las fotos de campo son de ambiente, no son de nuestras sedes. Se recortaron para este sitio: {negocio.creditosFotos.map((f, i) => <Fragment>{i > 0 && '; '}<a href={f.enlace} rel="noopener">{f.titulo}</a>, de {f.autor}, <a href={f.enlaceLicencia} rel="noopener">{f.licencia}</a></Fragment>)}.</p>
+  </div>
+</footer>

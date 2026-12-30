@@ -1,0 +1,9 @@
+[
+  { "pregunta": "¿Cómo sé el precio de un producto?", "respuesta": "Toque el botón de WhatsApp del producto. El mensaje ya va escrito, solo tiene que enviarlo. Le respondemos con el precio y si lo tenemos." },
+  { "pregunta": "No sé qué máquina necesito. ¿Me ayudan?", "respuesta": "Sí. Cuéntenos qué trabajo va a hacer, qué tan grande es el terreno y cada cuánto lo haría. Con eso le decimos qué máquina le sirve." },
+  { "pregunta": "¿Cómo pido un repuesto?", "respuesta": "Mándenos por WhatsApp una foto de la pieza y otra de la placa de la máquina, donde se vean la marca y el modelo. Así buscamos el que es." },
+  { "pregunta": "¿Venden solo STIHL?", "respuesta": "No. STIHL es la marca que más nos piden, pero también tenemos productos de otras marcas." },
+  { "pregunta": "¿Hacen domicilios o envíos a la vereda?", "respuesta": "[PENDIENTE: confirmar si hay domicilios, a qué zonas y cuánto cuestan]" },
+  { "pregunta": "¿Qué garantía tienen los equipos?", "respuesta": "[PENDIENTE: confirmar la garantía de cada marca]" },
+  { "pregunta": "¿Cómo puedo pagar?", "respuesta": "[PENDIENTE: confirmar los medios de pago]" }
+]

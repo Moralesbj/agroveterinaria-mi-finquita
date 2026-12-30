@@ -1,0 +1,6 @@
+---
+import Icono from './Icono.astro';
+import { whatsapp, mensajeGeneral } from '../lib/negocio.js';
+const { mensaje = mensajeGeneral, clase = '', etiqueta } = Astro.props;
+---
+<a class:list={['boton', clase]} href={whatsapp(mensaje)} rel="noopener" aria-label={etiqueta}><Icono n="whatsapp" /><span><slot /></span></a>

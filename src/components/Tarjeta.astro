@@ -1,0 +1,23 @@
+---
+import Foto from './Foto.astro';
+import BotonWA from './BotonWA.astro';
+import { mensajeProducto, categoriaDe, marcaDe, precio, disponibilidad, listo, conModelo, CONSULTE } from '../lib/negocio.js';
+const { p, nivel = 'h3', filtrable = false } = Astro.props;
+const N = nivel;
+const cat = categoriaDe(p.categoria);
+const marca = marcaDe(p);
+// El modelo también va pegado, para encontrar "ms250" además de "MS 250".
+const modelo = listo(p.modelo) ? `${p.modelo} ${p.modelo.replace(/[\s-]/g, '')}` : '';
+const datos = filtrable
+  ? { 'data-producto': '', 'data-marca': marca ?? 'otras', 'data-categoria': p.categoria, 'data-texto': [p.nombre, modelo, marca, cat.nombre, p.uso, p.palabrasClave].filter(Boolean).join(' ') }
+  : {};
+---
+<li class:list={['tarjeta', p.destacado && 'tarjeta-grande', p.disponibilidad === 'agotado' && 'agotada']} {...datos}>
+  <div class="tarjeta-foto"><Foto foto={p.foto} ilustracion={p.ilustracion} alt="" tamanos="(min-width: 1000px) 290px, (min-width: 700px) 45vw, 112px" /></div>
+  <div class="tarjeta-texto">
+    <N><a href={`/productos/${p.id}/`}>{conModelo(p)}</a></N>
+    <p>{p.uso}</p>
+    <p class="tarjeta-precio">{[precio(p), disponibilidad(p)].filter(Boolean).join('. ') || CONSULTE}</p>
+  </div>
+  <BotonWA mensaje={mensajeProducto(p.nombre)} clase="boton-tarjeta" etiqueta={`Preguntar por ${p.nombre} en WhatsApp`}>Preguntar</BotonWA>
+</li>

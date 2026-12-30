@@ -1,0 +1,18 @@
+---
+import { Picture } from 'astro:assets';
+import { listo } from '../lib/negocio.js';
+/** Las fotos de producto van en lienzo de 5:4 con fondo blanco: nunca se recortan.
+    Muestra la foto si ya existe en src/assets/fotos. Si no, la ilustración provisional. */
+const { foto, ilustracion, alt = '', tamanos = '(min-width: 1000px) 300px, 45vw', anchos = [240, 480, 800], principal = false, aviso = false } = Astro.props;
+const archivos = import.meta.glob('../assets/fotos/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG}', { eager: true });
+const img = listo(foto) ? archivos[`../assets/fotos/${foto}`]?.default : null;
+if (listo(foto) && !img) console.warn(`\n[FOTO] No encontré "${foto}" en src/assets/fotos. Se usa la ilustración.\n`);
+---
+{img ? (
+  <Picture src={img} alt={alt} formats={['avif', 'webp']} widths={anchos.filter((a) => a <= img.width).concat(img.width < anchos[0] ? [img.width] : [])} sizes={tamanos} loading={principal ? 'eager' : 'lazy'} fetchpriority={principal ? 'high' : 'auto'} decoding="async" class="foto" />
+) : (
+  <Fragment>
+    <svg class="ilustra" viewBox="0 0 320 240" aria-hidden="true"><use href={`/ilustraciones.svg#${ilustracion}`} /></svg>
+    {aviso && <span class="foto-falta">Foto [PENDIENTE]</span>}
+  </Fragment>
+)}

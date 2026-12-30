@@ -1,0 +1,22 @@
+---
+import Icono from './Icono.astro';
+import Pend from './Pend.astro';
+import { sedesParaEscoger, whatsapp, mensajeGeneral } from '../lib/negocio.js';
+/** Botón fijo de WhatsApp. Con varias sedes deja escoger; con un solo número abre directo. */
+const { mensaje = mensajeGeneral } = Astro.props;
+---
+{sedesParaEscoger.length === 0 ? (
+  <a class="flota flota-boton" href={whatsapp(mensaje)} rel="noopener" data-flota><Icono n="whatsapp" t={34} /><span class="oculto">Escribir por WhatsApp</span></a>
+) : (
+  <details class="flota" data-menu data-flota>
+    <summary class="flota-boton"><span class="ico-abrir"><Icono n="whatsapp" t={34} /></span><span class="ico-cerrar"><Icono n="cerrar" t={30} /></span><span class="oculto">Escribir por WhatsApp: escoger sede</span></summary>
+    <div class="flota-panel">
+      <p>¿A qué sede le escribe?</p>
+      <ul>
+        {sedesParaEscoger.map((s) => (
+          <li><a href={whatsapp(mensaje, s.numero)} rel="noopener"><Icono n="whatsapp" /><span><strong>{s.ciudad}</strong><span>{s.departamento}{s.principal && ', oficina principal'}</span>{!s.numero && <span>Número <Pend valor={s.whatsapp} /></span>}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </details>
+)}

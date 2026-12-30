@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import Tarjeta from '../../components/Tarjeta.astro';
+import BotonWA from '../../components/BotonWA.astro';
+import Pend from '../../components/Pend.astro';
+import tareas from '../../data/tareas.json';
+import { productos, categoriaDe, productoDe, marcaDe, precio, disponibilidad, mensajeProducto, listo, conModelo, CONSULTE, enPueblos } from '../../lib/negocio.js';
+
+export function getStaticPaths() {
+  return productos.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const cat = categoriaDe(p.categoria);
+// Primero lo que sirve para el mismo trabajo, después lo de la misma categoría.
+const mismos = tareas.filter((t) => t.productos.includes(p.id)).flatMap((t) => t.productos).map(productoDe);
+const relacionados = [...new Set([...mismos, ...productos.filter((x) => x.categoria === p.categoria)])].filter((x) => x.id !== p.id).slice(0, 4);
+const img = listo(p.foto);
+const estado = disponibilidad(p);
+const abs = (r) => new URL(r, Astro.site).href;
+const datos = [{
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Inicio', '/'], [cat.nombre, `/categoria/${cat.id}/`], [p.nombre, `/productos/${p.id}/`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(item) })),
+}];
+if (precio(p)) datos.push({
+  '@type': 'Product', name: p.nombre, description: p.descripcion,
+  ...(marcaDe(p) && { brand: { '@type': 'Brand', name: marcaDe(p) } }),
+  offers: { '@type': 'Offer', price: p.precio, priceCurrency: 'COP', url: abs(`/productos/${p.id}/`), ...(p.disponibilidad !== 'consultar' && { availability: `https://schema.org/${p.disponibilidad === 'agotado' ? 'OutOfStock' : 'InStock'}` }) },
+});
+---
+<Base titulo={`${p.nombre} | MI FINQUITA`} descripcion={`${p.nombre} ${enPueblos}. ${p.uso} Consulte precio y disponibilidad por WhatsApp.`} datos={datos} mensaje={mensajeProducto(p.nombre)}>
+  <div class="ancho ficha-pagina">
+    <nav class="migas" aria-label="Está en"><ol><li><a href="/">Inicio</a></li><li><a href={`/categoria/${cat.id}/`}>{cat.nombre}</a></li><li aria-current="page">{p.nombre}</li></ol></nav>
+    <article class="ficha">
+      <div class="ficha-foto"><Foto foto={p.foto} ilustracion={p.ilustracion} alt={p.nombre} tamanos="(min-width: 900px) 560px, 92vw" anchos={[360, 560, 800, 1000]} principal aviso /></div>
+      <div class="ficha-texto">
+        <h1>{conModelo(p)}</h1>
+        <p class="ficha-desc">{p.descripcion}</p>
+        <dl>
+          <div><dt>Sirve para</dt><dd>{p.uso}</dd></div>
+          <div><dt>Marca</dt><dd><Pend valor={p.marca} /></dd></div>
+          <div><dt>Modelo</dt><dd><Pend valor={p.modelo} /></dd></div>
+          {Object.entries(p.datos ?? {}).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <p class="ficha-precio">{[precio(p), estado].filter(Boolean).join('. ') || CONSULTE}</p>
+        <BotonWA mensaje={mensajeProducto(p.nombre)} clase="boton-ancho">Preguntar por WhatsApp</BotonWA>
+        <p class="nota">El mensaje ya va escrito. Solo tiene que enviarlo.</p>
+        {listo(p.fuente) && <p class="nota">{img ? 'Foto y datos' : 'Datos'} de la <a href={p.fuente} rel="noopener">página oficial de {p.marca}</a>.</p>}
+      </div>
+    </article>
+    {relacionados.length > 0 && <section class="relacionados"><h2>También le puede servir</h2><ul class="tarjetas">{relacionados.map((r) => <Tarjeta p={{ ...r, destacado: false }} />)}</ul></section>}
+  </div>
+</Base>

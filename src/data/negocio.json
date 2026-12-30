@@ -1,0 +1,81 @@
+{
+  "nombre": "MI FINQUITA",
+  "nombreCompleto": "Agroveterinaria Mi Finquita",
+  "sitioWeb": "[PENDIENTE]",
+  "sedes": [
+    {
+      "id": "pijino",
+      "ciudad": "Pijiño del Carmen",
+      "departamento": "Magdalena",
+      "principal": true,
+      "direccion": "[PENDIENTE]",
+      "telefono": "[PENDIENTE]",
+      "whatsapp": "[PENDIENTE]",
+      "horario": [
+        "[PENDIENTE]"
+      ],
+      "horarioGoogle": "[PENDIENTE]",
+      "enlaceGoogleMaps": "[PENDIENTE]"
+    },
+    {
+      "id": "mompox",
+      "ciudad": "Mompox",
+      "departamento": "Bolívar",
+      "principal": false,
+      "direccion": "[PENDIENTE]",
+      "telefono": "[PENDIENTE]",
+      "whatsapp": "[PENDIENTE]",
+      "horario": [
+        "[PENDIENTE]"
+      ],
+      "horarioGoogle": "[PENDIENTE]",
+      "enlaceGoogleMaps": "[PENDIENTE]"
+    },
+    {
+      "id": "santa-ana",
+      "ciudad": "Santa Ana",
+      "departamento": "Magdalena",
+      "principal": false,
+      "direccion": "[PENDIENTE]",
+      "telefono": "[PENDIENTE]",
+      "whatsapp": "[PENDIENTE]",
+      "horario": [
+        "[PENDIENTE]"
+      ],
+      "horarioGoogle": "[PENDIENTE]",
+      "enlaceGoogleMaps": "[PENDIENTE]"
+    }
+  ],
+  "historia": "[PENDIENTE]",
+  "redes": [
+    {
+      "nombre": "Facebook",
+      "enlace": "[PENDIENTE]"
+    },
+    {
+      "nombre": "Instagram",
+      "enlace": "[PENDIENTE]"
+    }
+  ],
+  "stihlDistribuidorAutorizado": false,
+  "servicios": [],
+  "logo": "[PENDIENTE]",
+  "fotoPortada": "portada-finca.jpg",
+  "fotoNosotros": "ganado-llanos.jpg",
+  "creditosFotos": [
+    {
+      "titulo": "Una granja al esplendor de un bello día",
+      "autor": "Carlos David Machacon Blanquicett",
+      "licencia": "CC BY-SA 4.0",
+      "enlaceLicencia": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Una_granja_al_esplendor_de_un_bello_dia.jpg"
+    },
+    {
+      "titulo": "NP Llanos52",
+      "autor": "CIAT",
+      "licencia": "CC BY-SA 2.0",
+      "enlaceLicencia": "https://creativecommons.org/licenses/by-sa/2.0/deed.es",
+      "enlace": "https://commons.wikimedia.org/wiki/File:NP_Llanos52_lo_(5853392717).jpg"
+    }
+  ]
+}
